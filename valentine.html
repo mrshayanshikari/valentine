@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 🧸</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffe4e1;
+            font-family: 'Georgia', serif;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        #meme-container {
+            width: 100%;
+            min-height: 250px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #6c757d; color: white; }
+        
+        .love-msg {
+            color: #d63384;
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div id="meme-container">
+            <div class="tenor-gif-embed" data-postid="11988716870314897678" data-share-method="host" data-aspect-ratio="1" data-width="100%"></div>
+        </div>
+        
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+        <div class="buttons" id="btnGroup">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const memeContainer = document.getElementById('meme-container');
+
+        let noCount = 0;
+
+        // The 6 Sad Memes for "No" clicks
+        const sadMemes = [
+            '22640697', '9743203998655728266', '26123417', 
+            '12264020391716263918', '18048824544403998187', '26473767050680712'
+        ];
+
+        const messages = [
+            "Are you sure? 🥺",
+            "Please think again... 😭",
+            "You're breaking my heart 💔",
+            "Don't do this to me... 🧸",
+            "I'm gonna cry! 😭",
+            "Just say Yes already! 💖"
+        ];
+
+        function loadTenorMeme(postId) {
+            memeContainer.innerHTML = `<div class="tenor-gif-embed" data-postid="${postId}" data-share-method="host" data-aspect-ratio="1" data-width="100%"></div>`;
+            const script = document.createElement("script");
+            script.src = "https://tenor.com/embed.js";
+            document.body.appendChild(script);
+        }
+
+        noBtn.addEventListener('click', () => {
+            const randomId = sadMemes[Math.floor(Math.random() * sadMemes.length)];
+            loadTenorMeme(randomId);
+
+            if (noCount < messages.length) {
+                question.innerText = messages[noCount];
+            } else {
+                question.innerText = "You have no choice now! Say YES! 😉";
+                noBtn.style.display = 'none';
+            }
+
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.35) + "px";
+            yesBtn.style.padding = (currentSize * 0.8) + "px " + (currentSize * 1.6) + "px";
+
+            noCount++;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            document.body.style.backgroundColor = "#ffc2d1";
+            document.getElementById('mainContainer').innerHTML = `
+                <div class="tenor-gif-embed" data-postid="11880198396384526796" data-share-method="host" data-aspect-ratio="1" data-width="100%"></div>
+                <h1 style="color: #ff4d6d; margin-top: 20px;">Yay! I knew it! ❤️✨</h1>
+                <div class="love-msg">
+                                       I love you more than words can ever say! 🌹💖
+                </div>
+            `;
+            const script = document.createElement("script");
+            script.src = "https://tenor.com/embed.js";
+            document.body.appendChild(script);
+        });
+    </script>
+</body>
+</html>
